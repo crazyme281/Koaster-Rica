@@ -48,7 +48,7 @@ ion-content.app-light {
 
 .app-brand b {
   margin-top: 8px;
-  color: #fff;
+  color: var(--btn);
   font: 700 1.9rem/1.1 var(--serif);
 }
 

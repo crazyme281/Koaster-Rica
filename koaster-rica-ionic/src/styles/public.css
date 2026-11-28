@@ -32,6 +32,10 @@
   line-height: 1;
 }
 
+.top .brand b {
+  color: var(--btn);
+}
+
 .brand small {
   color: var(--mut);
   font-size: .68rem;
