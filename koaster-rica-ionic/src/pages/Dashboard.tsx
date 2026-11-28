@@ -239,7 +239,7 @@ export default function Dashboard() {
       <header className="dashboard-heading">
         <div className="dashboard-welcome">
           <span className="dashboard-eyebrow">
-            KOASTER RICA · WORKSPACE
+            KOASTAL RICA · WORKSPACE
           </span>
 
           <h1>
@@ -419,7 +419,7 @@ export default function Dashboard() {
       )}
 
       <footer className="dashboard-footer">
-        <span>Koaster Rica International Bilingual Journal</span>
+        <span>Koastal Rica International Bilingual Journal</span>
         <span>Editorial workspace</span>
       </footer>
 

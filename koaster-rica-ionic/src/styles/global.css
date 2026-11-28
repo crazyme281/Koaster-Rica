@@ -4,6 +4,8 @@
   --navy2: #0d2347;
   --line: #24406e;
   --gold: #c4922b;
+    --btn: #f28c28;
+  --btn-hover: #e07a14;
   --mut: #b7c4dc;
   --serif: 'Cormorant Garamond', Georgia, serif;
 }
@@ -99,17 +101,21 @@ button {
 }
 
 .gold {
-  background: var(--gold);
+  background: var(--btn);
   color: #140e00;
 }
 
 .gold:hover {
-  box-shadow: 0 8px 24px rgba(196, 146, 43, .28);
+  background: var(--btn-hover);
+  box-shadow: 0 8px 24px rgba(242, 140, 40, .32);
 }
 
 .ghost {
   border: 1.5px solid #fff;
   color: #fff;
+}
+.ghost:hover {
+  border-color: var(--btn);
 }
 
 .sm {

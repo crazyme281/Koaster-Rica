@@ -36,14 +36,14 @@ export default function AppLayout({ children }: { children: ReactNode }) {
 
   return (
     <IonPage>
-      <IonContent fullscreen className="app-bg">
+      <IonContent fullscreen className="app-light">
         <a href="#app-main" className="skip">Skip to content</a>
 
         <div className={open ? 'app-shell menu-open' : 'app-shell'}>
           <aside className="app-side" id="app-side">
-            <Link to="/dashboard" className="app-brand" aria-label="Koaster Rica dashboard">
+            <Link to="/dashboard" className="app-brand" aria-label="Koastal Rica dashboard">
               <LogoPair />
-              <b>Koaster Rica</b>
+              <b>Koastal Rica</b>
               <small>Editorial workspace</small>
             </Link>
 

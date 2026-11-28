@@ -65,8 +65,8 @@
 
 .top nav a:not(.btn):hover,
 .top nav a.on {
-  border-color: var(--gold);
-  color: var(--gold);
+  border-color: var(--btn);
+  color: var(--btn);
 }
 
 .burger {
