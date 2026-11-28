@@ -117,9 +117,10 @@ button {
 }
 
 ion-content.app-bg {
-  --background: #f4f6fb;
-  background: #f4f6fb;
-  color: #10224d;
+  --background:
+    linear-gradient(rgba(3, 9, 22, .55), rgba(3, 9, 22, .55)),
+    url('/app-bg.jpg') center / cover no-repeat fixed #07152e;
+  background: transparent;
 }
 
 @media (prefers-reduced-motion: reduce) {

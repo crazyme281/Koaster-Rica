@@ -3,7 +3,7 @@
 ========================================= */
 
 .app-shell {
-  --side-img: url('/sidenav_image.jpg'); /* change to .jpg if that is the file's extension */
+  --side-img: url('/sidenav_image.jpg');
   display: grid;
   min-height: 100vh;
   grid-template-columns: 248px minmax(0, 1fr);
@@ -13,6 +13,13 @@
 .app-top {
   font-family: var(--serif);
   font-weight: 600;
+}
+
+/* Light page background, authenticated layout only (public pages keep ion-content.app-bg) */
+ion-content.app-light {
+  --background: #f4f6fb;
+  background: #f4f6fb;
+  color: #10224d;
 }
 
 /* Sidebar */
@@ -235,6 +242,68 @@
 }
 
 
+/* Original dark styles, kept for public pages that share these class names */
+.stat b {
+  display: block;
+  color: var(--gold);
+  font: 700 2.4rem var(--serif);
+}
+
+.stat span {
+  color: #c5d2e8;
+}
+
+.menu a {
+  padding: 10px 14px;
+  border-radius: 10px;
+  color: #dbe4f3;
+  transition: background .2s;
+}
+
+.menu a:hover {
+  background: rgba(255, 255, 255, .08);
+}
+
+.menu a.on {
+  background: rgba(196, 146, 43, .16);
+  color: var(--gold);
+}
+
+.tag {
+  display: inline-block;
+  padding: 3px 10px;
+  border-radius: 99px;
+  background: rgba(196, 146, 43, .16);
+  color: var(--gold);
+  font-size: .85rem;
+  text-transform: capitalize;
+}
+
+.tabs button,
+.chip {
+  margin: 2px 4px 2px 0;
+  padding: 8px 16px;
+  border: 1px solid rgba(255, 255, 255, .28);
+  border-radius: 99px;
+  background: rgba(255, 255, 255, .09);
+  color: #fff;
+  font: inherit;
+  cursor: pointer;
+  transition: background .2s;
+}
+
+.tabs button:hover,
+.chip:hover {
+  background: rgba(255, 255, 255, .18);
+}
+
+.tabs button.on,
+.chip.on {
+  border-color: var(--gold);
+  background: var(--gold);
+  color: #140e00;
+}
+
 /* =========================================
    LIGHT THEME for authenticated pages
    (scoped to .app-main; public and auth pages are untouched)
@@ -249,7 +318,7 @@
   --blue: #2f6fd0;
   --royal: #0f2a5c;
   --gold-ink: #7a5a12;
-  --banner-img: url('/banner_image.jpg'); /* change to .jpg if that is the file's extension */
+  --banner-img: url('/banner_image.jpg');
   color: var(--ink);
   font: 500 1.12rem/1.45 var(--serif);
 }
@@ -314,13 +383,13 @@
   gap: 16px;
 }
 
-.stat b {
+.app-main .stat b {
   display: block;
   color: var(--royal);
   font: 700 2.4rem var(--serif);
 }
 
-.stat span {
+.app-main .stat span {
   color: var(--soft);
 }
 
@@ -329,18 +398,18 @@
   gap: 4px;
 }
 
-.menu a {
+.app-main .menu a {
   padding: 10px 14px;
   border-radius: 10px;
   color: var(--ink);
   transition: background .2s;
 }
 
-.menu a:hover {
+.app-main .menu a:hover {
   background: var(--band);
 }
 
-.menu a.on {
+.app-main .menu a.on {
   background: #f8eed5;
   color: var(--gold-ink);
 }
@@ -374,7 +443,7 @@
   color: var(--ink);
 }
 
-.tag {
+.app-main .tag {
   display: inline-block;
   padding: 3px 12px;
   border-radius: 99px;
@@ -442,8 +511,8 @@
   margin: 16px 0;
 }
 
-.tabs button,
-.chip {
+.app-main .tabs button,
+.app-main .chip {
   margin: 2px 4px 2px 0;
   padding: 7px 18px;
   border: 1px solid #cbd5e8;
@@ -456,14 +525,14 @@
   transition: background .2s, border-color .2s;
 }
 
-.tabs button:hover,
-.chip:hover {
+.app-main .tabs button:hover,
+.app-main .chip:hover {
   border-color: var(--royal);
   background: var(--band);
 }
 
-.tabs button.on,
-.chip.on {
+.app-main .tabs button.on,
+.app-main .chip.on {
   border-color: var(--royal);
   background: var(--royal);
   color: #fff;
