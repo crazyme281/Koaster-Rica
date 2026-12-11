@@ -124,7 +124,9 @@ function ManuscriptTable({
             rows.map(manuscript => (
               <tr key={manuscript.id}>
                 <td className="manuscript-title">
-                  {manuscript.title_en}
+                  <Link to={`/manuscripts/${manuscript.id}`}>
+                    {manuscript.title_en}
+                  </Link>
                 </td>
                 <td>
                   <StatusTag status={manuscript.status} />
@@ -158,6 +160,7 @@ export default function Dashboard() {
   const [all, setAll] = useState<M[]>([])
   const [assigned, setAssigned] = useState<A[]>([])
   const [err, setErr] = useState('')
+  const [filter, setFilter] = useState('all')
 
   useEffect(() => {
     if (!user) return
@@ -195,6 +198,9 @@ export default function Dashboard() {
       }
     })()
   }, [user, staff, roles])
+
+  const statuses = Array.from(new Set(all.map(m => m.status)))
+  const shown = filter === 'all' ? all : all.filter(m => m.status === filter)
 
   const count = (test: (status: string) => boolean) =>
     mine.filter(m => test(m.status)).length
@@ -365,7 +371,13 @@ export default function Dashboard() {
                     assigned.map(assignment => (
                       <tr key={assignment.id}>
                         <td className="manuscript-title">
-                          {assignment.manuscript?.title_en || 'Manuscript unavailable'}
+                          {assignment.manuscript ? (
+                            <Link to={`/manuscripts/${assignment.manuscript.id}`}>
+                              {assignment.manuscript.title_en}
+                            </Link>
+                          ) : (
+                            'Manuscript unavailable'
+                          )}
                         </td>
                         <td>
                           <StatusTag status={assignment.status} />
@@ -405,13 +417,30 @@ export default function Dashboard() {
             </div>
 
             <span className="dashboard-count">
-              {all.length} loaded
+              {shown.length === all.length
+                ? `${all.length} loaded`
+                : `${shown.length} of ${all.length} shown`}
             </span>
           </div>
 
+          {statuses.length > 1 && (
+            <div className="dashboard-filters" role="group" aria-label="Filter by status">
+              {['all', ...statuses].map(s => (
+                <button
+                  key={s}
+                  type="button"
+                  className={filter === s ? 'chip on' : 'chip'}
+                  onClick={() => setFilter(s)}
+                >
+                  {s === 'all' ? 'All' : label(s)}
+                </button>
+              ))}
+            </div>
+          )}
+
           <div className="dashboard-panel">
             <ManuscriptTable
-              rows={all}
+              rows={shown}
               empty="There are no manuscripts in the system yet."
             />
           </div>

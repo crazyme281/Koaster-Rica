@@ -4,9 +4,8 @@
   position: sticky;
   top: 0;
   z-index: 20;
-  background: rgba(5, 16, 36, .88);
-  backdrop-filter: blur(8px);
-  border-bottom: 1px solid var(--line);
+  background: var(--header);
+  border-bottom: 1px solid rgba(255, 255, 255, .2);
 }
 
 .bar {
@@ -41,6 +40,10 @@
   font-size: .68rem;
   letter-spacing: .14em;
   text-transform: uppercase;
+}
+
+.top .brand small {
+  display: none;
 }
 
 .kr {

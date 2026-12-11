@@ -10,6 +10,7 @@ import './styles/global.css'
 import './styles/public.css'
 import './styles/auth.css'
 import './styles/app.css'
+import './styles/manuscript.css'
 
 import App from './App'
 

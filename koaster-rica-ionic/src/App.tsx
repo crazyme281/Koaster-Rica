@@ -5,6 +5,7 @@ import Home from './pages/Home'; import Issues from './pages/Issues'
 import { About, Guidelines } from './pages/Info'; import Submit from './pages/Submit'
 import Login from './pages/Login'; import Dashboard from './pages/Dashboard'
 import { ResetPassword, Profile } from './pages/Account'; import Admin from './pages/Admin'
+import ManuscriptDetail from './pages/ManuscriptDetail'
 import { AuthProvider } from './lib/auth'; import Guard from './components/Guard'
 setupIonicReact({ mode: 'md' })
 export default function App() {
@@ -15,6 +16,7 @@ export default function App() {
     <Route exact path="/reset-password" component={ResetPassword}/>
     <Route exact path="/submit" render={() => <Guard><Submit/></Guard>}/>
     <Route exact path="/dashboard" render={() => <Guard><Dashboard/></Guard>}/>
+    <Route exact path="/manuscripts/:id" render={() => <Guard><ManuscriptDetail/></Guard>}/>
     <Route exact path="/admin" render={() => <Guard roles={['admin']}><Admin/></Guard>}/>
     <Route exact path="/profile" render={() => <Guard><Profile/></Guard>}/>
     <Redirect to="/"/>
